@@ -11,7 +11,7 @@ Also, the site itself is closed-source for now, though I'd like to open it in th
 
 Most calls need to be authenticated for now, since we want to use ZetoH as the repository to store users' games. Anonymous upload may be developed in the future depending on the demand 
 
-	curl -v -H "Content-Type: application/json" -X POST -d "{ \"username\": \"curluser\", \"password\": \"curluser\", \"email\": \"curluser@curl.com\", \"registerlocation\": \"hstracker\" }" http://www.zerotoheroes.com/api/users
+	curl -H "Content-Type: application/json" -X POST -d "{ \"username\": \"curluser\", \"password\": \"curluser\", \"email\": \"curluser@curl.com\", \"registerlocation\": \"hstracker\" }" http://www.zerotoheroes.com/api/users
 
 username is the display name and what you'll use to login  
 email is for now used only for password recovery and as a possible identifier to login  
@@ -23,7 +23,7 @@ registerLocation is optional and used only for stats purposes. It's basically an
 
 For now a login call is required to get an X-Auth-Token, even after a successful registration. This will change in the future (and the register action will return the token directly), but for now you need two calls
 
-	curl -v -H "Content-Type: application/json" -X POST -d "{\"username\":\"Seb\",\"password\":\"test\"}" http://www.zerotoheroes.com/api/login
+	curl -H "Content-Type: application/json" -X POST -d "{\"username\":\"Seb\",\"password\":\"test\"}" http://www.zerotoheroes.com/api/login
 
 #Upload game logs
 
@@ -34,7 +34,7 @@ For now a login call is required to get an X-Auth-Token, even after a successful
 Authentication is done by passing the X-Auth-Token in the request header returned by the Login endpoint. Expiration is long (several weeks), but in case you get 404 NOT FOUND error, just re-login (by the way I'm not sure 404 is the correct error message).  
 In case the token isn't present, you'll get a 403 FORBIDDEN error
 
-	curl -v -H "X-Auth-Token: <your_token>" -F file=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/review
+	curl -H "X-Auth-Token: <your_token>" -F file=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/review
 
 (you can upload a gzipped file by targeting the /upload/review/gzip endpoint instead)
 
@@ -73,7 +73,7 @@ A few fields can be updated:
 
 Please note that at this stage, the review is still not visible. It needs to be published first
 
-	curl -v -H "Content-Type: application/json" -H "X-Auth-Token: <your_token>" -X PUT -d "{\"title\":\"First review from cURL\", \"participantDetails\": { \"playerName\": \"Daedin\", \"opponentName\": \"cerberefury\", \"playerCategory\": \"warlock\", \"opponentCategory\": \"warrior\", \"skillLevel\": [ { \"text\": \"Arena 7-8 wins\" } ] }, \"tags\": [ { \"text\": \"Control Warrior\" } ]}" http://www.zerotoheroes.com/api/hearthstone/review/<review_id>
+	curl -H "Content-Type: application/json" -H "X-Auth-Token: <your_token>" -X PUT -d "{\"title\":\"First review from cURL\", \"participantDetails\": { \"playerName\": \"Daedin\", \"opponentName\": \"cerberefury\", \"playerCategory\": \"warlock\", \"opponentCategory\": \"warrior\", \"skillLevel\": [ { \"text\": \"Arena 7-8 wins\" } ] }, \"tags\": [ { \"text\": \"Control Warrior\" } ]}" http://www.zerotoheroes.com/api/hearthstone/review/<review_id>
 
 
 
@@ -81,7 +81,7 @@ Please note that at this stage, the review is still not visible. It needs to be 
 
 Makes a review part of the site. Mandatory step if you want anyone (including the author) to be able to search for the review
 
-	curl -v -H "X-Auth-Token: <your_token>" -X POST http://www.zerotoheroes.com/api/hearthstone/review/<review_id>/publish
+	curl -H "X-Auth-Token: <your_token>" -X POST http://www.zerotoheroes.com/api/hearthstone/review/<review_id>/publish
 
 
 ##Get review 
@@ -90,7 +90,7 @@ Processing of the replay file is done asynchronously. Once the file is processed
 Can be useful to avoid sending a link to the user to see their review before it is actually viewable.  
 Getting a review also gives you the URL at which the review can be consulted, in review.url
 
-	curl -v -H "X-Auth-Token: <your_token>" http://www.zerotoheroes.com/api/hearthstone/review/<review_id>
+	curl -H "X-Auth-Token: <your_token>" http://www.zerotoheroes.com/api/hearthstone/review/<review_id>
 
 Specifying the X-Auth-Token is only necessary for private reviews (private is the default visibility if not otherwise specified)
 
@@ -101,7 +101,7 @@ Specifying the X-Auth-Token is only necessary for private reviews (private is th
 Authentication is done by passing the X-Auth-Token in the request header returned by the Login endpoint. Expiration is long (several weeks), but in case you get 404 NOT FOUND error, just re-login (by the way I'm not sure 404 is the correct error message).  
 In case the token isn't present, you'll get a 403 FORBIDDEN error
 
-	curl -v -H "X-Auth-Token: <your_token>" -F file=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/draft
+	curl -H "X-Auth-Token: <your_token>" -F file=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/draft
 
 (no gzip endpoint provided for now, as draft files are really small, just let me know if you'd like one)
 
