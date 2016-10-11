@@ -5,6 +5,8 @@ Ultimately, I'd like to use the same API for the in-site UI, but it's too messy 
 
 Also, the site itself is closed-source for now, though I'd like to open it in the future (see the [Home page](Home) for more ramblings on that)
 
+#User authentication
+
 ##Register
 
 Most calls need to be authenticated for now, since we want to use ZetoH as the repository to store users' games. Anonymous upload may be developed in the future depending on the demand 
@@ -23,7 +25,7 @@ For now a login call is required to get an X-Auth-Token, even after a successful
 
 	curl -v -H "Content-Type: application/json" -X POST -d "{\"username\":\"Seb\",\"password\":\"test\"}" http://www.zerotoheroes.com/api/login
 
-
+#Upload game logs
 
 ##Upload log file
 
@@ -32,7 +34,9 @@ For now a login call is required to get an X-Auth-Token, even after a successful
 Authentication is done by passing the X-Auth-Token in the request header returned by the Login endpoint. Expiration is long (several weeks), but in case you get 404 NOT FOUND error, just re-login (by the way I'm not sure 404 is the correct error message).  
 In case the token isn't present, you'll get a 403 FORBIDDEN error
 
-	curl -v -H "X-Auth-Token: <your_token>" -F file=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload
+	curl -v -H "X-Auth-Token: <your_token>" -F file=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/review
+
+(you can upload a gzipped file by targeting the /upload/review/gzip endpoint instead)
 
 It returns a list of IDs, that correspond to the proto-reviews that have been created. When uploading a full Power.log file you can have several games, and reviews are returned in chronological order.  
 I'm not sure it's really usable in case of several games, so probably some work to do here. Should be ok with 1 file = 1 game.
@@ -90,11 +94,24 @@ Getting a review also gives you the URL at which the review can be consulted, in
 
 Specifying the X-Auth-Token is only necessary for private reviews (private is the default visibility if not otherwise specified)
 
-##Proof of Concept - anonymous flow
+#Upload draft
+
+*Needs to be authenticated*
+
+Authentication is done by passing the X-Auth-Token in the request header returned by the Login endpoint. Expiration is long (several weeks), but in case you get 404 NOT FOUND error, just re-login (by the way I'm not sure 404 is the correct error message).  
+In case the token isn't present, you'll get a 403 FORBIDDEN error
+
+	curl -v -H "X-Auth-Token: <your_token>" -F file=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/draft
+
+(no gzip endpoint provided for now, as draft files are really small, just let me know if you'd like one)
+
+It returns a list of IDs, that contains the single ID of the review that has been created.
+
+#Proof of Concept - anonymous flow
 
 If you don't want to store or handle ZetoH credentials, you can keep the flow fully anonymous:
 
-1. Upload a log file `curl -v -F file=@"path_to_game_log_file" http://www.zerotoheroes.com/api/hearthstone/upload`
+1. Upload a log file `curl -v -F data=@"path_to_game_log_file" http://www.zerotoheroes.com/api/hearthstone/upload`
 2. You get a list of ids, one for each game in the log file (order is preserved). For each review you're interested in, you can then get the full review with `curl -v http://www.zerotoheroes.com/api/hearthstone/review/<review_id>`. You can then get the "key" property that reference the id of the replay file on my storage system
 3. Then open a browser to `http://www.zerotoheroes.com/s/hearthstone/upload/replay/review?key=<the_key>&id=<the_review_id>`. This will take the user to the last stage of the upload flow, with the review already pre-populated. He can then decide to publish it, like in a normal manual way.
 
