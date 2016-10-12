@@ -111,7 +111,7 @@ It returns a list of IDs, that contains the single ID of the review that has bee
 
 If you don't want to store or handle ZetoH credentials, you can keep the flow fully anonymous:
 
-1. Upload a log file `curl -v -F data=@"path_to_game_log_file" http://www.zerotoheroes.com/api/hearthstone/upload`
+1. Upload a log file `curl -v -F data=@"path_to_game_log_file" http://www.zerotoheroes.com/api/hearthstone/upload/review` (or /upload/review/gzip if the file is gzipped)
 2. You get a list of ids, one for each game in the log file (order is preserved). For each review you're interested in, you can then get the full review with `curl -v http://www.zerotoheroes.com/api/hearthstone/review/<review_id>`. You can then get the "key" property that reference the id of the replay file on my storage system
 3. Then open a browser to `http://www.zerotoheroes.com/s/hearthstone/upload/replay/review?key=<the_key>&id=<the_review_id>`. This will take the user to the last stage of the upload flow, with the review already pre-populated. He can then decide to publish it, like in a normal manual way.
 
