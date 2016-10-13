@@ -107,7 +107,7 @@ In case the token isn't present, you'll get a 403 FORBIDDEN error
 
 It returns a list of IDs, that contains the single ID of the review that has been created.
 
-#Proof of Concept - anonymous flow with temporary account
+#Proof of Concept - anonymous flow with application account (not live yet)
 
 This will probably be the default flow once it's proven and working, as it's pretty convenient. It doesn't require the application to handle any credentials linked to Zero to Heroes. The general flow is:
 
