@@ -107,7 +107,21 @@ In case the token isn't present, you'll get a 403 FORBIDDEN error
 
 It returns a list of IDs, that contains the single ID of the review that has been created.
 
-#Proof of Concept - anonymous flow
+#Proof of Concept - anonymous flow with temporary account
+
+This will probably be the default flow once it's proven and working, as it's pretty convenient. It doesn't require the application to handle any credentials linked to Zero to Heroes. The general flow is:
+
+* The application needs to have a unique key to identify itself and avoid naming collision with another app
+* The application needs to generate a unique token for each of its users. This identifier will act as the link between the uploaded files and the Zero to Heroes account
+* Once a draft (or game later on, for now only draft has been implemented) has been done, the application can upload it using
+
+		curl -v -F data=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/draft/<application_key>/<user_token>
+
+* You get a list of ids containing a single ID of the draft that has been uploaded. This ID enables the application to display a link to the review, in the form `http://www.zerotoheroes.com/r/hearthstone/<review_id>`
+* Once the user clicks on the link and arrives on the page (and is logged on Zero to Heroes), a "Claim this account" button is shown. Upon clicking the button, all reviews created (previously and in the future) with the same application_key/user_token are (and will be) associated with that user account
+* There is no restriction to the number of accounts a user can be associated with
+
+#Proof of Concept - anonymous flow with UI integration
 
 If you don't want to store or handle ZetoH credentials, you can keep the flow fully anonymous:
 
