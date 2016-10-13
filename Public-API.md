@@ -34,7 +34,7 @@ For now a login call is required to get an X-Auth-Token, even after a successful
 Authentication is done by passing the X-Auth-Token in the request header returned by the Login endpoint. Expiration is long (several weeks), but in case you get 404 NOT FOUND error, just re-login (by the way I'm not sure 404 is the correct error message).  
 In case the token isn't present, you'll get a 403 FORBIDDEN error
 
-	curl -H "X-Auth-Token: <your_token>" -F file=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/review
+	curl -H "X-Auth-Token: <your_token>" -F data=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/review
 
 (you can upload a gzipped file by targeting the /upload/review/gzip endpoint instead)
 
@@ -101,7 +101,7 @@ Specifying the X-Auth-Token is only necessary for private reviews (private is th
 Authentication is done by passing the X-Auth-Token in the request header returned by the Login endpoint. Expiration is long (several weeks), but in case you get 404 NOT FOUND error, just re-login (by the way I'm not sure 404 is the correct error message).  
 In case the token isn't present, you'll get a 403 FORBIDDEN error
 
-	curl -H "X-Auth-Token: <your_token>" -F file=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/draft
+	curl -H "X-Auth-Token: <your_token>" -F data=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/draft
 
 (no gzip endpoint provided for now, as draft files are really small, just let me know if you'd like one)
 
