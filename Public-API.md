@@ -15,7 +15,7 @@ The general flow is:
 
 		curl -v -F data=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/[draft|game]/<application_key>/<user_token>
 
-For instance, `curl -v -F data=@"F:\Data\Hearthstone\output_log.gz" http://www.zerotoheroes.com/api/hearthstone/upload/game/sebApplicationKey/sebUniqueToken`
+	For instance, `curl -v -F data=@"F:\Data\Hearthstone\output_log.gz" http://www.zerotoheroes.com/api/hearthstone/upload/game/sebApplicationKey/sebUniqueToken`
 
 * Notes:
     * Drafts don't have a common standard format, so please contact me [on Discord](https://discord.gg/uEh9gvJ) to discuss.
