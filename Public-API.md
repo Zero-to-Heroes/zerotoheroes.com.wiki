@@ -5,7 +5,7 @@ The API works around a few simple principles:
 
 *Note: I've deprecated and removed from the doc the old APIs that required user authentication. Contact me [on Discord](https://discord.gg/uEh9gvJ) if you want to do some stuff the current API doesn't let you*
 
-#General considerations
+#Game / draft upload
 
 The general flow is:
 
