@@ -17,6 +17,9 @@ The general flow is:
 
 For instance, `curl -v -F data=@"F:\Data\Hearthstone\output_log.gz" http://www.zerotoheroes.com/api/hearthstone/upload/game/sebApplicationKey/sebUniqueToken
 
-* You get a list of ids containing a single ID of the draft that has been uploaded. This ID enables the application to display a link to the review, in the form `http://www.zerotoheroes.com/r/hearthstone/<review_id>`
+    * Drafts don't have a common standard format, so please contact me [on Discord](https://discord.gg/uEh9gvJ) to discuss.
+    * Games can be uploaded from the Power.log file (it can contain several games which will be split and linked to different reviews) or from an HSReplay XML file
+
+* You get a list of ids containing the ID of the review(s) that has been uploaded. This ID enables the application to display a link to the review, in the form `http://www.zerotoheroes.com/r/hearthstone/<review_id>`.
 * Once the user clicks on the link and arrives on the page (and is logged on Zero to Heroes), a "Claim this account" button is shown. Upon clicking the button, all reviews created (previously and in the future) with the same application_key/user_token are (and will be) associated with that user account
 * There is no restriction to the number of accounts a user can be associated with
