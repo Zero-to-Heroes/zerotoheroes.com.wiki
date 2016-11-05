@@ -22,3 +22,12 @@ The general flow is:
 * You get a list of ids containing the ID of the review(s) that has been uploaded. This ID enables the application to display a link to the review, in the form `http://www.zerotoheroes.com/r/hearthstone/<review_id>`.
 * Once the user clicks on the link and arrives on the page (and is logged on Zero to Heroes), a "Claim this account" button is shown. Upon clicking the button, all reviews created (previously and in the future) with the same application_key/user_token are (and will be) associated with that user account
 * There is no restriction to the number of accounts a user can be associated with
+
+##For games
+
+An additional endpoint exists to create an empty shell for the review to be able to construct the URL without waiting for the upload to complete. To use this, the flow changes slightly:
+
+* First do a POST call to `curl -v -X POST http://www.zerotoheroes.com/api/hearthstone/upload/game/init` and you'll receive an ID
+* Then send the data to `curl -v -F data=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/game/<reviewId>/<application_key>/<user_token>`
+
+This flow only works if your log file (either power.log or xml replay) contains a single game. If there is a need to support multiple game uploads using this flow, please let me know.
