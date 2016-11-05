@@ -23,9 +23,11 @@ The general flow is:
 * Once the user clicks on the link and arrives on the page (and is logged on Zero to Heroes), a "Claim this account" button is shown. Upon clicking the button, all reviews created (previously and in the future) with the same application_key/user_token are (and will be) associated with that user account
 * There is no restriction to the number of accounts a user can be associated with
 
-##For games
+##Alternative 2-steps flow for games
 
-An additional endpoint exists to create an empty shell for the review to be able to construct the URL without waiting for the upload to complete. To use this, the flow changes slightly:
+An additional endpoint exists to create an empty shell for the review to be able to construct the URL without waiting for the upload to complete. This is used by the Zero to Heroes HDT plugin for instance to display the "Review your game" popup as soon as the game ends. By the time the user clicks on it and goes to the page, the full game is usually already uploaded and parsed.
+
+To use this, the flow changes slightly:
 
 * First do a POST call to `curl -v -X POST http://www.zerotoheroes.com/api/hearthstone/upload/game/init` and you'll receive an ID
 * Then send the data to `curl -v -F data=@"path_to_file" http://www.zerotoheroes.com/api/hearthstone/upload/game/<reviewId>/<application_key>/<user_token>`
